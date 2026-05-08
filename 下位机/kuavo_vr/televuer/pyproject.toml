@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "televuer"
+version = "4.0.0"
+description = "XR vision and hand/controller teleoperate interface for unitree robotics"
+authors = [
+    { name = "silencht", email = "silencht@qq.com" }
+]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+dependencies = [
+    "numpy<2.0.0",
+    "opencv-python<4.12.0",
+    "logging-mp",
+    "pyyaml",
+    "rospkg",
+    "params-proto<3.0.0",
+    "vuer[all]==0.0.60"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+televuer = ["_protected/*.pyc"]
